@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Login</title>
+</head>
+<style>
+ 
+   /* Estilo geral */
+    body {
+      font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+      margin: 0;
+      background: linear-gradient(#310000, #07ff5a);
+    }
+     /* Caixa de login */
+    .caixa {
+      background: white;
+      width: 300px;
+      margin: 30px auto;
+      padding: 60px;
+      border-radius: 1px;
+      box-shadow: 10px 20px 20px rgba(46, 1, 248, 0.2);
+    }
+
+    .caixa input {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0 15px 0;
+      border: 1,5px solid #fad502;
+      border-radius: 5px;
+      font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    }
+
+    .caixa button {
+      width: 100%;
+      background-color: #09ff3e;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    }
+
+    .caixa button:hover {
+      background-color: #ff1281;
+    }
+    footer {
+      background-color: #180bd8;
+      color: white;
+      text-align: center;
+      padding: 1px;
+    }
+
+</style>
+<body>
+    <section class="caixa">
+    <center><h1>Login</h1></center>
+    <center><form action="#" method="post"></center>
+        
+    <div>
+        <center><label for="email">E-mail</label><br></center>
+        <center><input type="email" id="email" name="email" required></center>
+    </div>
+    <br>
+
+    <div>
+        <center><label for="senha">Senha</label><br></center>
+        <center><input type="password" id="senha" name="senha" required></center>
+    </div>
+    <br>
+
+    <div>
+        <center><button type="submit">Entrar</button></center>
+    </div> 
+    <br>
+
+
+    <div>
+        <center><input type="checkbox" id="lembrar" name="lembrar"></center>
+        <center><label for="lembrar">Esqueci a minha senha</label></center>
+    </div>
+    <br>
+</form>
+
+<div>
+    <center><p>Nao tem conta? <a href="cadastro.html">Cadastre-se aqui</a></p></center>
+    </section>
+</div>
+<script>
+/**
+ * Realiza o login. 
+ * Verifica se o usuário e a senha correspondem a um usuário cadastrado no localStorage.
+ */
+function fazerLogin() {
+    // Pega os valores dos campos (assumindo que você tem inputs com id="usuario" e id="senha" no seu HTML)
+    const usuario = document.getElementById("usuario").value;
+    const senha = document.getElementById("senha").value;
+    
+    // Carrega a lista de usuários salvos (ou um array vazio se não houver nenhum)
+    const usuariosSalvos = JSON.parse(localStorage.getItem("usuarios")) || [];
+
+    // Tenta encontrar um usuário que corresponda ao nome E à senha fornecidos
+    const encontrado = usuariosSalvos.find(
+        (u) => u.nome === usuario && u.senha === senha
+    );
+
+    if (encontrado) {
+        // Se encontrado, salva o nome do usuário na sessão (localStorage)
+        localStorage.setItem("usuarioLogado", usuario);
+        alert("Login feito com sucesso!");
+        // Redireciona para a página principal (ajuste o nome do arquivo se necessário)
+        window.location.href = "index.html"; 
+    } else {
+        alert("Usuário ou senha incorretos!");
+    }
+}
+
+/**
+ * Cadastra um novo usuário.
+ */
+function cadastrar() {
+    // Pega os valores dos campos (assumindo que você tem inputs com id="novoUsuario" e id="novaSenha")
+    const novoUsuario = document.getElementById("novoUsuario").value;
+    const novaSenha = document.getElementById("novaSenha").value;
+
+    if (novoUsuario && novaSenha) {
+        const usuariosSalvos = JSON.parse(localStorage.getItem("usuarios")) || [];
+
+        // Verifica se o usuário já existe
+        const jaExiste = usuariosSalvos.some((u) => u.nome === novoUsuario);
+        if (jaExiste) {
+            alert("Esse nome de usuário já existe! Escolha outro.");
+            return;
+        }
+
+        // Adiciona o novo usuário e salva no localStorage
+        usuariosSalvos.push({ nome: novoUsuario, senha: novaSenha });
+        localStorage.setItem("usuarios", JSON.stringify(usuariosSalvos));
+
+        alert("Cadastro realizado com sucesso!");
+        // Redireciona para a página de login
+        window.location.href = "login.html"; 
+    } else {
+        alert("Preencha todos os campos para o cadastro!");
+    }
+}
+
+/**
+ * Finaliza a sessão do usuário.
+ */
+function sair() {
+    // Remove o usuário da sessão
+    localStorage.removeItem("usuarioLogado");
+    alert("Você saiu da conta.");
+    // Redireciona para a página de login
+    window.location.href = "login.html"; 
+}
+
+
+// =========================================================================
+// FUNÇÕES DE INTERFACE (Botões e Mensagens de Olá)
+// =========================================================================
+
+// Função executada ao carregar a página principal para atualizar os botões
+window.onload = function () {
+    // Verifica se a página é o índice/home, se for, atualiza a interface
+    // Se você estiver usando o index.html, pode simplificar para: if (document.title.includes("Sua Home Page")) { atualizarInterface(); }
+    atualizarInterface();
+};
+
+/**
+ * Atualiza os botões (Login/Sair) e a mensagem de boas-vindas na interface.
+ */
+function atualizarInterface() {
+    const usuario = localStorage.getItem("usuarioLogado");
+    // Assume que você tem um <span> com id="usuarioNome"
+    const nomeSpan = document.getElementById("usuarioNome"); 
+    // Assume que você tem botões/links com id="btnLogin" e id="btnSair"
+    const btnLogin = document.getElementById("btnLogin");
+    const btnSair = document.getElementById("btnSair");
+
+    if (usuario) {
+        // Usuário logado: Exibe "Olá, [nome]" e o botão Sair
+        if (nomeSpan) nomeSpan.textContent = `Olá, ${usuario}!`;
+        if (btnLogin) btnLogin.style.display = "none";
+        if (btnSair) btnSair.style.display = "inline-block";
+    } else {
+        // Usuário deslogado: Oculta a mensagem e exibe o botão Login
+        if (nomeSpan) nomeSpan.textContent = "";
+        if (btnLogin) btnLogin.style.display = "inline-block";
+        if (btnSair) btnSair.style.display = "none";
+    }
+}
+
+
+// =========================================================================
+// FUNÇÕES DE NAVEGAÇÃO (Ajuda a mudar de página)
+// =========================================================================
+
+function irParaLogin() {
+    window.location.href = "login.html";
+}
+
+function irParaCadastro() {
+    window.location.href = "cadastro.html"; // Use "cadastro.html" com 'c' minúsculo por convenção
+}
+
+function irParaHome() {
+    window.location.href = "index.html"; // Ou o nome do seu arquivo principal
+}
+</script>
+</body>
+</html>

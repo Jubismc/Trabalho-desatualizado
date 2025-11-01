@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    /* Estilo geral */
+    body {
+      font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+      margin: 0;
+      background: linear-gradient(#310000, #0f0300);
+    }
+     /* Caixa de login */
+    .caixa {
+      background: rgb(255, 248, 248);
+      width: 300px;
+      margin: 30px auto;
+      padding: 70px;
+      border-radius: 10px;
+      box-shadow: 10px 20px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .caixa input {
+      width: 93%;
+      padding: 8px;
+      margin: 5px 0 15px 0;
+      border: 1,5px solid #0e0000;
+      border-radius: 5px;
+      font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    }
+
+    .caixa button {
+      width: 100%;
+      background-color: #310000;
+      color: rgb(255, 248, 248);
+      border: none;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    }
+
+    .caixa button:hover {
+      background-color: #310000; /*botao cadastrar*/
+    }
+    
+</style>
+<body>
+    
+<main>
+    <section class="caixa">
+    <center><h1>Cadastro</h1></center>
+    <form action="#" method="post">
+
+    <div>
+        <center><label for="nome">Nome Completo</label><br></center>
+        <center><input type="text" id="nome" name="nome" required></center>
+    </div>
+    <br>
+
+    <div>
+        <center><label for="email">E-mail</label><br></center>
+        <center><input type="email" id="email" name="email" required></center>
+    </div>
+    <br>
+
+    <div>
+        <center><label for="senha">Senha</label><br></center>
+        <center><input form="password" id="senha" name="senha" required></center>
+    </div>
+    <br>
+
+    <div>
+        <center><label for="confirmar-senha">Confirmar Senha</label><br></center>
+        <center><input type="password" id="senha" name="senha required"></center>
+    </div>
+    <br>
+
+    <div>
+        <center><button type="subimit">Cadastrar</button></center>
+    </div>
+    </form>
+    <br>
+
+    <div>
+        <center><p>Ja tem uma conta? <a href="login.html">Faça login aqui</a></p></center>
+    </div>
+    </section>
+</main>
+<script>
+
+// Função executada ao carregar a página principal para atualizar os botões (se for a home/biblioteca)
+window.onload = function () {
+    // Se a página for a home/biblioteca, atualiza a interface
+    if (document.title.includes("Domus dell’Arte")) {
+        atualizarInterface();
+    }
+};
+
+/**
+ * Atualiza os botões (Login/Sair) e a mensagem de boas-vindas na interface da Home.
+ */
+function atualizarInterface() {
+    const usuario = localStorage.getItem("usuarioLogado");
+    const nomeSpan = document.getElementById("usuarioNome");
+    const btnLogin = document.getElementById("btnLogin");
+    const btnSair = document.getElementById("btnSair");
+
+    if (usuario) {
+        if (nomeSpan) nomeSpan.textContent = `Olá, ${usuario}!`;
+        if (btnLogin) btnLogin.style.display = "none";
+        if (btnSair) btnSair.style.display = "inline-block";
+    } else {
+        if (nomeSpan) nomeSpan.textContent = "";
+        if (btnLogin) btnLogin.style.display = "inline-block";
+        if (btnSair) btnSair.style.display = "none";
+    }
+}
+
+// FUNÇÃO PRINCIPAL DE CADASTRO (MELHORADA)
+/**
+ * Realiza o cadastro de um novo usuário.
+ * Assume inputs no HTML com id="novoUsuario" e id="novaSenha".
+ */
+function cadastrar() {
+    // Usa 'trim()' para remover espaços em branco no início/fim
+    const novoUsuario = document.getElementById("novoUsuario") ? document.getElementById("novoUsuario").value.trim() : '';
+    const novaSenha = document.getElementById("novaSenha") ? document.getElementById("novaSenha").value.trim() : '';
+
+    // Validação básica se os campos estão preenchidos
+    if (!novoUsuario || !novaSenha) {
+        alert("Preencha todos os campos para o cadastro!");
+        return;
+    }
+
+    // Carrega a lista de usuários salvos (ou um array vazio)
+    const usuariosSalvos = JSON.parse(localStorage.getItem("usuarios")) || [];
+
+    // Verifica se o nome de usuário já está em uso
+    const jaExiste = usuariosSalvos.some((u) => u.nome === novoUsuario);
+    if (jaExiste) {
+        alert("Esse usuário já existe! Escolha outro nome.");
+        return;
+    }
+
+    // Adiciona o novo usuário ao array
+    usuariosSalvos.push({ nome: novoUsuario, senha: novaSenha });
+    
+    // Salva o array atualizado no localStorage
+    localStorage.setItem("usuarios", JSON.stringify(usuariosSalvos));
+
+    alert("Cadastro realizado com sucesso! Faça login agora.");
+    
+    // Redireciona para a página de login após o cadastro
+    window.location.href = "login.html";
+}
+
+
+// FUNÇÕES DE NAVEGAÇÃO
+
+function irParaLogin() {
+    window.location.href = "login.html";
+}
+
+function irParaCadastro() {
+    // Certifique-se de que o nome do arquivo está correto (cadastro.html)
+    window.location.href = "cadastro.html"; 
+}
+
+function irParaHome() {
+    // Corrija o nome do arquivo para o correto (ex: index.html ou biblioteca.html)
+    window.location.href = "index.html";
+}
+
+// Fim do Script
+</script>
+</body>
+</html>
